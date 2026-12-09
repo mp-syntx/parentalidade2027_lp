@@ -549,7 +549,7 @@ footer a{color:#fff}
 </div></script>
 
 
-<script src="assets/eva.js?v=2"></script>
+<script src="assets/eva.js?v=3"></script>
 <script>
 /* cadastro: validação da proposta da Mariana + envio à AC pelo EVA (assets/eva.js); ?teste=1 não envia */
 const KEY_NOME = 'eva-lp-parentalidade-2027-nome';
@@ -603,6 +603,9 @@ f.addEventListener('submit', e => {
     enviando = false; botao.disabled = false; botao.innerHTML = rotulo;
     liberar(); const t = document.getElementById('ok-tit'); t.setAttribute('tabindex','-1'); t.focus();
   }, err => {
+    const motivo = (err && err.message) || 'desconhecido';
+    if (window.console) console.warn('[eva] erro no cadastro:', motivo);
+    EVA.evento('cadastro_erro', { origem: 'lp-parentalidade-2027', motivo: motivo.slice(0, 100) });
     enviando = false; botao.disabled = false; botao.innerHTML = rotulo;
     erroGeral.textContent = err && err.message === 'config'
       ? 'O cadastro está sendo configurado. Tente de novo em alguns minutos.'

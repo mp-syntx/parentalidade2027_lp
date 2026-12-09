@@ -84,7 +84,8 @@
           return encodeURIComponent(x[0]) + '=' + encodeURIComponent(x[1]);
         }).join('&') + '&jsonp=true';
         s.onerror = function () { acabou(falha, new Error('rede')); };
-        timer = setTimeout(function () { acabou(falha, new Error('tempo')); }, 15000);
+        // a AC só responde depois de rodar lista, tags e automações do formulário; 30 s dão folga em conexões lentas
+        timer = setTimeout(function () { acabou(falha, new Error('tempo')); }, 30000);
         document.head.appendChild(s);
       });
     };
